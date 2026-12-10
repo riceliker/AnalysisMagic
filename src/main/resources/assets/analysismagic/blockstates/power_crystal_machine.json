@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "analysismagic:block/power_crystal_machine" },
+    "facing=south": { "model": "analysismagic:block/power_crystal_machine", "y": 180},
+    "facing=west": { "model": "analysismagic:block/power_crystal_machine", "y": 270},
+    "facing=east": { "model": "analysismagic:block/power_crystal_machine", "y":  90}
+  }
+}

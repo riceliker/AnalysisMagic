@@ -1,0 +1,28 @@
+{
+  "creativetab.analysismagic.main": "Analysis Magic (Main)",
+  "creativetab.analysismagic.script": "Analysis Magic (Script)",
+
+  "block.analysismagic.enrichment_core_ore": "Enrichment Core Ore",
+  "block.analysismagic.enrichment_core_block": "Enrichment Core Block",
+  "block.analysismagic.power_crystal_machine": "Power Crystal Machine",
+
+  "item.analysismagic.enrichment_core": "Enrichment Core",
+  "item.analysismagic.power_battery1": "Power Battery Basic(Lv1)",
+  "item.analysismagic.power_battery2": "Power Battery Plus(Lv2)",
+  "item.analysismagic.power_battery3": "Power Battery Pro(Lv3)",
+  "item.analysismagic.power_battery4": "Power Battery Max(Lv4)",
+  "item.analysismagic.power_battery5": "Power Battery Ultra(Lv5)",
+  "item.analysismagic.fireball_magic_wand": "Fireball Magic Wand",
+
+  "item.analysismagic.empty_script": "Empty Script",
+
+  "gui.analysismagic.fireball_magic_wand_component": "Fireball Magic Wand",
+  "gui.analysismagic.fireball_magic_wand_power_text": "Power: %d / %d (%d%%)",
+  "gui.analysismagic.power_crystal_machine_component": "Power Crystal Machine",
+
+  "actionbar.analysismagic.battery_capacity":"Battery Capacity: %d/%d, (%d%%)",
+
+  "actionbar.analysismagic.power_no_power": "Power：%d MgJ, No Power",
+  "actionbar.analysismagic.power_flying_patterns": "Power：%d MgJ, Flying Patterns",
+  "actionbar.analysismagic.power_float_patterns": "Power：%d MgJ, Float Patterns"
+}

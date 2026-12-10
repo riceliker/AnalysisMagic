@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GCG",
+    "MOM",
+    " M "
+  ],
+  "key": {
+    "O": {
+      "item": "analysismagic:power_battery2"
+    },
+    "C": {
+      "item": "analysismagic:enrichment_core"
+    },
+    "M": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "item": "analysismagic:power_battery3",
+    "count": 1
+  }
+}

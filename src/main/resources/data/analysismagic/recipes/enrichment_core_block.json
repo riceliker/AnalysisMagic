@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "analysismagic:enrichment_core"
+    }
+  },
+  "result": {
+    "item": "analysismagic:enrichment_core_block",
+    "count": 1
+  }
+}

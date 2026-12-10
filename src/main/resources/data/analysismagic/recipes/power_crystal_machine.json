@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "BCB",
+    "BBB"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:glass"
+    },
+    "B": {
+      "item": "minecraft:cobblestone"
+    },
+    "C": {
+      "item": "analysismagic:enrichment_core_block"
+    }
+  },
+  "result": {
+    "item": "analysismagic:power_crystal_machine",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {"item": "analysismagic:enrichment_core_ore"},
+  "result": {"item": "analysismagic:enrichment_core"},
+  "experience": 0.7,
+  "cookingtime": 200
+}

@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "analysismagic:block/enrichment_core_block" }
+  }
+}

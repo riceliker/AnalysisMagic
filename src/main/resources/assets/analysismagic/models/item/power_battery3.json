@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "analysismagic:item/power_battery3"
+  }
+}
