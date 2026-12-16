@@ -1,20 +1,22 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "  C",
+    "  S",
     " S ",
-    "S  "
+    "W C"
   ],
   "key": {
     "C": {
-      "item": "analysismagic:enrichment_core"
+      "item": "analysismagic:power_battery3"
     },
     "S": {
       "item": "minecraft:stick"
-    }
+    },
+    "W": {},
+      "item": "minecraft:wheat"
   },
   "result": {
-    "item": "analysismagic:fireball_magic_wand",
+    "item": "analysismagic:flying_broomstick_spawn",
     "count": 1
   }
 }

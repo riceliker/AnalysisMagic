@@ -1,11 +1,7 @@
 package com.riceliker.analysismagic.Menu;
 
-import com.riceliker.analysismagic.Entity.MagicFireBall;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public abstract class AbstractInventoryTemplateMenu extends AbstractContainerMenu {
@@ -30,6 +27,8 @@ public abstract class AbstractInventoryTemplateMenu extends AbstractContainerMen
             this.color = color;
         }
     }
+
+    public abstract void userDraw(GuiGraphics gui, int x_offset, int y_offset);
 
     public static ArrayList<Slot> user_slots_list = new ArrayList<>();
     public static ArrayList<Text> user_text_list = new ArrayList<>();
@@ -46,10 +45,6 @@ public abstract class AbstractInventoryTemplateMenu extends AbstractContainerMen
         for (int col = 0; col < 9; col++) {
             addSlot(new Slot(inventory, col, 8 + col * 18, 72 + 70));
         }
-
-        for (var slot : user_slots_list) {
-            addSlot(slot);
-        }
     }
 
     @Override
@@ -58,13 +53,16 @@ public abstract class AbstractInventoryTemplateMenu extends AbstractContainerMen
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    public boolean stillValid(@NotNull Player player) {
         return true;
     }
+
+    public abstract ArrayList<Text> renderUserText();
 
     public static class Screen<T extends AbstractInventoryTemplateMenu> extends AbstractContainerScreen<T> {
         private static final ResourceLocation player_bag = ResourceLocation.fromNamespaceAndPath("minecraft", "textures/gui/container/inventory.png");
         private static final ResourceLocation item_cell = ResourceLocation.fromNamespaceAndPath("analysismagic", "textures/gui/item_cell.png");
+        public  static final ResourceLocation arrow_large = ResourceLocation.fromNamespaceAndPath("analysismagic", "textures/gui/arrow_large.png");
         T menu;
         Component component;
 
@@ -83,7 +81,7 @@ public abstract class AbstractInventoryTemplateMenu extends AbstractContainerMen
             int y = getGuiTop();
             gui.blit(player_bag, x, y, 0, 0, 176, 166, 256, 256);
             gui.fill(x + 4, y + 4, x + 172, y + 80, 0xffc6c6c6);
-
+            menu.userDraw(gui, x, y);
             /* render slot */
             for (var slot : user_slots_list) {
                 gui.blit(item_cell, x + slot.x, y + slot.y, 18, 18, 16, 16);
@@ -94,9 +92,11 @@ public abstract class AbstractInventoryTemplateMenu extends AbstractContainerMen
         protected void renderLabels(GuiGraphics gui, int mouseX, int mouseY) {
             /* title */
             gui.drawString(this.font, this.component, 5, 5, 0, false);
-            for (Text text : user_text_list) {
+            ArrayList<Text> text_list = this.menu.renderUserText();
+            for (Text text : text_list) {
                 gui.drawString(this.font, text.text, text.x, text.y, text.color, false);
             }
+            renderTooltip(gui, mouseX - getGuiLeft(), mouseY - getGuiTop());
         }
     }
 }

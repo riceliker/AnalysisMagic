@@ -3,6 +3,7 @@ package com.riceliker.analysismagic.Entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import com.riceliker.analysismagic.Item.ItemRegister;
 import com.riceliker.analysismagic.Item.PowerChargeableItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
@@ -46,7 +47,6 @@ public class FlyingBroomstick extends LivingEntity {
 	private static final double float_speed_limit = 0.5;
 	private static final double	flying_speed_limit = 2.0f;
 
-	public static final int max_power = 1600;
 	public double power = 0;
 
 	public static final AttributeSupplier.Builder attributes = LivingEntity.createLivingAttributes()
@@ -130,6 +130,10 @@ public class FlyingBroomstick extends LivingEntity {
 			return false;
 		}
 		this.discard();
+		if (!level.isClientSide) {
+			ItemStack drop = new ItemStack(ItemRegister.item_flying_broomstick_spawn.get());
+			this.spawnAtLocation(drop);
+		}
 		return true;
 	}
 
@@ -252,7 +256,7 @@ public class FlyingBroomstick extends LivingEntity {
 					}
 					this.setDeltaMovement(vel);
 					/* remove power */
-					power -= 0.3f * (len /  flying_speed_limit);
+					power -= 0.2f * (len /  flying_speed_limit);
 
 					Component msg = Component.translatable("actionbar.analysismagic.power_flying_patterns", (int) power);
 					player.displayClientMessage(msg, true);
@@ -276,7 +280,7 @@ public class FlyingBroomstick extends LivingEntity {
 					Component msg = Component.translatable("actionbar.analysismagic.power_float_patterns", (int)power);
 					player.displayClientMessage(msg, true);
 				}
-				power -= 0.05f;
+				power -= 0.02f;
 			}
 			this.setYRot(player.getYRot());
 			this.setXRot(player.getXRot());

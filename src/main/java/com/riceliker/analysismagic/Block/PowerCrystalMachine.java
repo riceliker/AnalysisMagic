@@ -1,10 +1,10 @@
 package com.riceliker.analysismagic.Block;
 
+import com.riceliker.analysismagic.BlockEntity.BlockEntityRegister;
 import com.riceliker.analysismagic.BlockEntity.PowerCrystalMachineBE;
 
-import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -15,16 +15,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import javax.annotation.Nonnull;
-
-import static com.ibm.icu.impl.CurrencyData.provider;
 
 public class PowerCrystalMachine extends HorizontalDirectionalBlock implements EntityBlock {
     public PowerCrystalMachine(Properties pProperties) {
@@ -45,23 +44,44 @@ public class PowerCrystalMachine extends HorizontalDirectionalBlock implements E
     }
 
     @Override
-    public @NotNull InteractionResult use(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
-        if (level.isClientSide) {
-            return InteractionResult.SUCCESS;
+    public @Nullable BlockEntity newBlockEntity(BlockPos position, BlockState state) {
+        return new PowerCrystalMachineBE(position, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level pLevel, @NotNull BlockState pState, @NotNull BlockEntityType<T> pBlockEntityType) {
+        if (pLevel.isClientSide()) {
+            return null;
         }
 
-        BlockEntity be = level.getBlockEntity(pos);
-        if (be instanceof PowerCrystalMachineBE entity) {
-            FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
-            buf.writeBlockPos(pos);
-            player.openMenu(entity); // 这个重载才会把 buf 发去客户端
-            return InteractionResult.SUCCESS;
-        }
-        return InteractionResult.PASS;
+        return pBlockEntityType == BlockEntityRegister.block_entity_power_crystal_machine.get()
+            ? (lvl, pos, state, be) ->
+            ((PowerCrystalMachineBE) be).tick(lvl)
+            : null;
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(BlockPos position, BlockState state) {
-        return new PowerCrystalMachineBE(position, state);
+    public @NotNull InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!level.isClientSide()) {
+            BlockEntity entity = level.getBlockEntity(pos);
+            if (entity instanceof PowerCrystalMachineBE juicer) {
+                NetworkHooks.openScreen((ServerPlayer) player, juicer, pos);
+            } else {
+                throw new IllegalStateException("Missing Container!");
+            }
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    @Override
+    public void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pIsMoving) {
+        if (pState.getBlock() != pNewState.getBlock()) {
+            BlockEntity blockEntity = pLevel.getBlockEntity(pPos);
+            if (blockEntity instanceof PowerCrystalMachineBE be) {
+                be.drops();
+            }
+        }
+        super.onRemove(pState, pLevel, pPos, pNewState, pIsMoving);
     }
 }

@@ -12,8 +12,8 @@ import static com.riceliker.analysismagic.AnalysisMagic.MODID;
 public class EntityRegister {
     public static final DeferredRegister<EntityType<?>> deferred_register = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MODID);
 
-    public static final RegistryObject<EntityType<MagicFireBall>> magic_fireball = deferred_register.register("magic_fireball",
-        () -> EntityType.Builder.<MagicFireBall>of(MagicFireBall::new, MobCategory.MISC)
+    public static final RegistryObject<EntityType<MagicFireBall<?>>> magic_fireball = deferred_register.register("magic_fireball",
+        () -> EntityType.Builder.<MagicFireBall<?>>of(MagicFireBall::new, MobCategory.MISC)
             .sized(0.2F, 0.2F)
             .build("magic_fireball")
     );

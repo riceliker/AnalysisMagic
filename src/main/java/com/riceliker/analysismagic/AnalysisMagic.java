@@ -57,6 +57,7 @@ public class AnalysisMagic
         BlockRegister.deferred_register.register(mod_event_bus);
         BlockEntityRegister.deferred_register.register(mod_event_bus);
         ItemRegister.deferred_register.register(mod_event_bus);
+
         CreativeModeTabRegister.deferred_register.register(mod_event_bus);
         MenuRegister.deferred_register.register(mod_event_bus);
         EntityRegister.deferred_register.register(mod_event_bus);
@@ -70,6 +71,7 @@ public class AnalysisMagic
         mod_event_bus.addListener(this::clientSetup);
 
         context.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
     }
 
     private void clientSetup(FMLClientSetupEvent event)

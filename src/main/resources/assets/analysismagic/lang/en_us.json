@@ -7,20 +7,24 @@
   "block.analysismagic.power_crystal_machine": "Power Crystal Machine",
 
   "item.analysismagic.enrichment_core": "Enrichment Core",
-  "item.analysismagic.power_battery1": "Power Battery Basic(Lv1)",
-  "item.analysismagic.power_battery2": "Power Battery Plus(Lv2)",
-  "item.analysismagic.power_battery3": "Power Battery Pro(Lv3)",
-  "item.analysismagic.power_battery4": "Power Battery Max(Lv4)",
-  "item.analysismagic.power_battery5": "Power Battery Ultra(Lv5)",
-  "item.analysismagic.fireball_magic_wand": "Fireball Magic Wand",
+  "item.analysismagic.power_battery1": "Power Battery (Lv1)",
+  "item.analysismagic.power_battery2": "Power Battery (Lv2)",
+  "item.analysismagic.power_battery3": "Power Battery (Lv3)",
+  "item.analysismagic.power_battery4": "Power Battery (Lv4)",
+  "item.analysismagic.magic_ball_wand": "Magic Ball Wand",
+  "item.analysismagic.flying_broomstick_spawn": "Flying Broomstick",
+
 
   "item.analysismagic.empty_script": "Empty Script",
 
   "gui.analysismagic.fireball_magic_wand_component": "Fireball Magic Wand",
-  "gui.analysismagic.fireball_magic_wand_power_text": "Power: %d / %d (%d%%)",
+  "gui.analysismagic.power_text": "Power: %d MgJ(%d%%)",
+  "gui.analysismagic.battery_text":"Battery: %d MgJ(%d%%)",
+  "gui.analysismagic.battery_text_nan":"Battery: NaN MgJ, (NaN%%)",
   "gui.analysismagic.power_crystal_machine_component": "Power Crystal Machine",
 
-  "actionbar.analysismagic.battery_capacity":"Battery Capacity: %d/%d, (%d%%)",
+  "actionbar.analysismagic.battery_capacity":"Battery Capacity: %d MgJ/ %d MgJ(%d%%)",
+  "actionbar.analysismagic.magic_wand_capacity":"Magic Wand Capacity: %d MgJ/ %d MgJ, (%d%%), Script id: %d",
 
   "actionbar.analysismagic.power_no_power": "Power：%d MgJ, No Power",
   "actionbar.analysismagic.power_flying_patterns": "Power：%d MgJ, Flying Patterns",

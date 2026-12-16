@@ -3,21 +3,18 @@ package com.riceliker.analysismagic.Entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.riceliker.analysismagic.Enum.MagicFireBallType;
-import com.riceliker.analysismagic.Enum.MagicFireballDamage;
+import com.riceliker.analysismagic.Item.Fireball.EmptyScript;
+import com.riceliker.analysismagic.Item.Fireball.FireballScriptItem;
+import com.riceliker.analysismagic.Item.ItemRegister;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -30,26 +27,23 @@ import java.util.List;
 
 import static net.minecraft.resources.ResourceLocation.fromNamespaceAndPath;
 
-public class MagicFireBall extends Projectile {
-    private static final EntityDataAccessor<Byte> _type = SynchedEntityData.defineId(MagicFireBall.class, EntityDataSerializers.BYTE);
-    private static final EntityDataAccessor<Byte> _damage =  SynchedEntityData.defineId(MagicFireBall.class, EntityDataSerializers.BYTE);
-
-    public MagicFireBall(EntityType<MagicFireBall> type, Level level) {
+public class MagicFireBall<T extends FireballScriptItem> extends Projectile {
+    public FireballScriptItem script = (FireballScriptItem)ItemRegister.item_empty_script.get();
+    public MagicFireBall(EntityType<MagicFireBall<?>> type, Level level) {
         super(type, level);
     }
 
-    public MagicFireBall(Level level, Vec3 pos, LivingEntity owner, MagicFireBallType type, MagicFireballDamage damage) {
+    public MagicFireBall(Level level, LivingEntity owner, FireballScriptItem script) {
         this(EntityRegister.magic_fireball.get(), level);
         this.setOwner(owner);
-        this.setPos(pos);
-        this.getEntityData().set(_type, (byte) type.ordinal());
-        this.getEntityData().set(_damage, (byte) damage.ordinal());
+        Vec3 spawn_position = owner.getEyePosition();
+        this.setPos(spawn_position.x, spawn_position.y, spawn_position.z);
+        this.script = (FireballScriptItem)script;
     }
 
     @Override
     protected void defineSynchedData() {
-        this.getEntityData().define(_type, (byte) 0);
-        this.getEntityData().define(_damage, (byte) 0);
+
     }
 
     @Override
@@ -91,23 +85,7 @@ public class MagicFireBall extends Projectile {
     protected void onHit(@NotNull HitResult result) {
         super.onHit(result);
         if (!this.level().isClientSide) {
-            switch (MagicFireBallType.values()[this.getEntityData().get(_type)]) {
-                case None -> this.level().explode(this, this.getX(), this.getY(), this.getZ(), 0, true, Level.ExplosionInteraction.NONE);
-                case Lance1 -> this.level().explode(this, this.getX(), this.getY(), this.getZ(), 1, true, Level.ExplosionInteraction.TNT);
-                case Lance2 -> this.level().explode(this, this.getX(), this.getY(), this.getZ(), 2, true, Level.ExplosionInteraction.TNT);
-                case Lance3 -> this.level().explode(this, this.getX(), this.getY(), this.getZ(), 3, true, Level.ExplosionInteraction.TNT);
-                case Blast1 -> this.level().explode(this, this.getX(), this.getY(), this.getZ(), 1, false, Level.ExplosionInteraction.TNT);
-                case Blast2 -> this.level().explode(this, this.getX(), this.getY(), this.getZ(), 2, false, Level.ExplosionInteraction.TNT);
-                case Blast3 -> this.level().explode(this, this.getX(), this.getY(), this.getZ(), 3, false, Level.ExplosionInteraction.TNT);
-                case Blast4 -> this.level().explode(this, this.getX(), this.getY(), this.getZ(), 4, false, Level.ExplosionInteraction.TNT);
-                case Lightning -> {
-                    LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level());
-                    if (lightning != null) {
-                        lightning.moveTo(this.getX(), this.getY(), this.getZ());
-                        level().addFreshEntity(lightning);
-                    }
-                }
-            }
+            script.hitBlock(this);
             this.discard();
         }
     }
@@ -116,31 +94,8 @@ public class MagicFireBall extends Projectile {
         super.onHitEntity(result);
         if (!this.level().isClientSide) {
             Entity entity = result.getEntity();
-            Entity entity1 = this.getOwner();
-            entity.hurt(this.damageSources().magic(), MagicFireballDamage.values()[this.getEntityData().get(_damage)].damage);
-            if (entity1 instanceof LivingEntity) {
-                this.doEnchantDamageEffects((LivingEntity)entity1, entity);
-            }
-            if (entity1 != entity) {
-                switch (MagicFireBallType.values()[this.getEntityData().get(_type)]) {
-                    case Lance1 -> this.level().explode(this, this.getX(), this.getY(), this.getZ(), 1, true, Level.ExplosionInteraction.TNT);
-                    case Lance2 -> this.level().explode(this, this.getX(), this.getY(), this.getZ(), 2, true, Level.ExplosionInteraction.TNT);
-                    case Lance3 -> this.level().explode(this, this.getX(), this.getY(), this.getZ(), 3, true, Level.ExplosionInteraction.TNT);
-                    default -> {
-                        return;
-                    }
-                }
-                this.discard();
-            }
-        }
-    }
-
-    public static void shoot(Player player, Level level, MagicFireBallType type, MagicFireballDamage damage) {
-        Vec3 spawn_position = player.getEyePosition();
-        MagicFireBall fireball = new MagicFireBall(level, spawn_position, player, type, damage);
-        fireball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0, type.speed, 0.0F);
-        if (!level.isClientSide) {
-            level.addFreshEntity(fireball);
+            Entity owner = this.getOwner();
+            script.hitEntity(this, entity, owner);
         }
     }
 
@@ -154,7 +109,7 @@ public class MagicFireBall extends Projectile {
         return true;
     }
 
-    public static class MagicFireBallRenderer extends EntityRenderer<MagicFireBall> {
+    public static class MagicFireBallRenderer extends EntityRenderer<MagicFireBall<?>> {
         public MagicFireBallRenderer(EntityRendererProvider.Context context) {
             super(context);
         }
