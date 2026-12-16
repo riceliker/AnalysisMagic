@@ -8,7 +8,6 @@ import com.riceliker.analysismagic.Entity.MagicFireBall;
 import com.riceliker.analysismagic.Item.ItemRegister;
 import com.riceliker.analysismagic.CreativeModTab.CreativeModeTabRegister;
 
-import com.mojang.logging.LogUtils;
 import com.riceliker.analysismagic.Menu.MenuRegister;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -16,10 +15,8 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import org.slf4j.Logger;
 
 
 @Mod(AnalysisMagic.MODID)
@@ -45,10 +42,8 @@ public class AnalysisMagic
             );
         }
     }
-    // Define mod id in a common place for everything to reference
+
     public static final String MODID = "analysismagic";
-    // Directly reference a slf4j logger
-    public static final Logger LOGGER = LogUtils.getLogger();
 
     public AnalysisMagic(FMLJavaModLoadingContext context)
     {
@@ -69,9 +64,6 @@ public class AnalysisMagic
         MinecraftForge.EVENT_BUS.register(this);
 
         mod_event_bus.addListener(this::clientSetup);
-
-        context.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
-
     }
 
     private void clientSetup(FMLClientSetupEvent event)

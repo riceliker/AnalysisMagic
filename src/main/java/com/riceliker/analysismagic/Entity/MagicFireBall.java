@@ -3,7 +3,6 @@ package com.riceliker.analysismagic.Entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.riceliker.analysismagic.Item.Fireball.EmptyScript;
 import com.riceliker.analysismagic.Item.Fireball.FireballScriptItem;
 import com.riceliker.analysismagic.Item.ItemRegister;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -16,7 +15,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -27,9 +25,9 @@ import java.util.List;
 
 import static net.minecraft.resources.ResourceLocation.fromNamespaceAndPath;
 
-public class MagicFireBall<T extends FireballScriptItem> extends Projectile {
+public class MagicFireBall extends Projectile {
     public FireballScriptItem script = (FireballScriptItem)ItemRegister.item_empty_script.get();
-    public MagicFireBall(EntityType<MagicFireBall<?>> type, Level level) {
+    public MagicFireBall(EntityType<MagicFireBall> type, Level level) {
         super(type, level);
     }
 
@@ -38,7 +36,7 @@ public class MagicFireBall<T extends FireballScriptItem> extends Projectile {
         this.setOwner(owner);
         Vec3 spawn_position = owner.getEyePosition();
         this.setPos(spawn_position.x, spawn_position.y, spawn_position.z);
-        this.script = (FireballScriptItem)script;
+        this.script = script;
     }
 
     @Override
@@ -109,7 +107,7 @@ public class MagicFireBall<T extends FireballScriptItem> extends Projectile {
         return true;
     }
 
-    public static class MagicFireBallRenderer extends EntityRenderer<MagicFireBall<?>> {
+    public static class MagicFireBallRenderer extends EntityRenderer<MagicFireBall> {
         public MagicFireBallRenderer(EntityRendererProvider.Context context) {
             super(context);
         }

@@ -1,12 +1,5 @@
 package com.riceliker.analysismagic.Item.Fireball;
 
-import com.riceliker.analysismagic.Item.ItemRegister;
-import net.minecraft.world.item.Item;
-import net.minecraftforge.registries.RegistryObject;
-
-import java.util.HashMap;
-import java.util.Map;
-
 public class FireballRegister {
     public static class SnipeFireballScript1 extends SnipeFireballScript{
         @Override
@@ -106,17 +99,4 @@ public class FireballRegister {
             return 64;
         }
     }
-    public static final HashMap<Integer, FireballScriptItem> script_map = new HashMap<>(Map.of(
-        0, (FireballScriptItem)ItemRegister.item_empty_script.get(),
-
-        1, (FireballScriptItem)ItemRegister.item_snipe_script1.get(),
-        2, (FireballScriptItem)ItemRegister.item_snipe_script2.get(),
-        3, (FireballScriptItem)ItemRegister.item_snipe_script3.get(),
-
-        11, (FireballScriptItem)ItemRegister.item_boob_script1.get(),
-        12, (FireballScriptItem)ItemRegister.item_boob_script2.get(),
-        13, (FireballScriptItem)ItemRegister.item_boob_script3.get(),
-
-        21, (FireballScriptItem)ItemRegister.item_lightning_script.get()
-    ));
 }

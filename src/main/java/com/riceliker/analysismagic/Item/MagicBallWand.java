@@ -35,29 +35,6 @@ public abstract class MagicBallWand extends Item {
     public void setBattery(ItemStack stack, float value) {
         stack.getOrCreateTag().putFloat("battery", value);
     }
-    /*
-    *  If full, remain power will return
-    * */
-    public float addBattery(ItemStack stack, float value) {
-        float old_battery = getBattery(stack);
-        if (old_battery + value >= getMaxCapacity()) {
-            setBattery(stack, getMaxCapacity());
-            return value - (getMaxCapacity() - old_battery);
-        } else {
-            setBattery(stack, old_battery + value);
-            return 0;
-        }
-    }
-
-    public float removeBattery(ItemStack stack, float value) {
-        float old_battery = getBattery(stack);
-        if (old_battery > value) {
-            setBattery(stack, old_battery - value);
-            return old_battery - value;
-        } else {
-            return value;
-        }
-    }
 
     public boolean tryRemoveBattery(ItemStack stack, float value) {
         if (value == 0) return true;
@@ -102,7 +79,7 @@ public abstract class MagicBallWand extends Item {
 
         /* shoot and spend power */
         if (tryRemoveBattery(stack, curr_script.powerCost())) {
-            MagicFireBall<?> fireball = new MagicFireBall<>(level, player, curr_script);
+            MagicFireBall fireball = new MagicFireBall(level, player, curr_script);
             fireball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0, curr_script.getSpeed(), 0.0F);
             if (!level.isClientSide) {
                 level.addFreshEntity(fireball);
@@ -115,7 +92,7 @@ public abstract class MagicBallWand extends Item {
             setBattery(stack, getBattery(stack) + value);
         }
 
-        Component msg = Component.translatable("actionbar.analysismagic.magic_wand_capacity", (int)getBattery(stack), (int)getMaxCapacity(), (int)(getBattery(stack) / getMaxCapacity()), getScriptId(stack));
+        Component msg = Component.translatable("actionbar.analysismagic.magic_wand_capacity", (int)getBattery(stack), getMaxCapacity(), (int)(getBattery(stack) / getMaxCapacity()), getScriptId(stack));
         player.displayClientMessage(msg, true);
 
         return InteractionResultHolder.success(stack);

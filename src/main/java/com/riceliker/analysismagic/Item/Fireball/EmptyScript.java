@@ -1,13 +1,8 @@
 package com.riceliker.analysismagic.Item.Fireball;
 
 import com.riceliker.analysismagic.Entity.MagicFireBall;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-
-import java.util.Optional;
 
 public class EmptyScript extends FireballScriptItem {
     public EmptyScript() {
@@ -15,7 +10,7 @@ public class EmptyScript extends FireballScriptItem {
     }
 
     @Override
-    public void hitEntity(MagicFireBall<?> ball, Entity entity, Entity owner) {
+    public void hitEntity(MagicFireBall ball, Entity entity, Entity owner) {
         if (owner == null || entity == owner) {
             return;
         }
@@ -32,7 +27,7 @@ public class EmptyScript extends FireballScriptItem {
     }
 
     @Override
-    public void hitBlock(MagicFireBall<?> ball) {
+    public void hitBlock(MagicFireBall ball) {
         ball.discard();
     }
 

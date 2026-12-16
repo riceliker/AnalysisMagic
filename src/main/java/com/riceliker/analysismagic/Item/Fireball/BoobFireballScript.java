@@ -10,12 +10,12 @@ public abstract class BoobFireballScript extends FireballScriptItem {
     }
 
     @Override
-    public void hitEntity(MagicFireBall<?> ball, Entity entity, Entity owner) {
+    public void hitEntity(MagicFireBall ball, Entity entity, Entity owner) {
 
     }
 
     @Override
-    public void hitBlock(MagicFireBall<?> ball) {
+    public void hitBlock(MagicFireBall ball) {
         ball.level().explode(ball, ball.getX(), ball.getY(), ball.getZ(), getBoobLevel(), true, Level.ExplosionInteraction.TNT);
     }
 

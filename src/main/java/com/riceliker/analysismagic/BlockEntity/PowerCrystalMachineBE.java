@@ -1,7 +1,6 @@
 package com.riceliker.analysismagic.BlockEntity;
 
 import com.riceliker.analysismagic.Item.PowerChargeableItem;
-import com.riceliker.analysismagic.Menu.AbstractInventoryTemplateMenu;
 import com.riceliker.analysismagic.Menu.PowerCrystalMachineMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -15,15 +14,12 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import static java.lang.Float.NaN;
 
 public class PowerCrystalMachineBE extends BlockEntity implements MenuProvider {
     public static final int max_store_power = 1600;
@@ -35,10 +31,7 @@ public class PowerCrystalMachineBE extends BlockEntity implements MenuProvider {
         public boolean isItemValid(int slot, @NotNull ItemStack stack) {
             if (slot == 0 && ForgeHooks.getBurnTime(stack, RecipeType.SMELTING) > 0) {
                 return true;
-            } else if (slot == 1 && stack.getItem() instanceof PowerChargeableItem) {
-                return true;
-            }
-           return false;
+            } else return slot == 1 && stack.getItem() instanceof PowerChargeableItem;
         }
         @Override
         protected void onContentsChanged(int slot) {
@@ -132,7 +125,7 @@ public class PowerCrystalMachineBE extends BlockEntity implements MenuProvider {
         max_capacity = tag.getInt("max_capacity");
     }
 
-    public void tick(Level level) {
+    public void tick() {
         /* battery logic */
         ItemStack battery_slot = item_stack_handler.getStackInSlot(1);
         if (!battery_slot.isEmpty() && battery_slot.getItem() instanceof PowerChargeableItem item) {
@@ -172,7 +165,9 @@ public class PowerCrystalMachineBE extends BlockEntity implements MenuProvider {
             inventory.setItem(i, item_stack_handler.getStackInSlot(i));
         }
 
-        Containers.dropContents(this.level, this.worldPosition, inventory);
+        if (this.level != null) {
+            Containers.dropContents(this.level, this.worldPosition, inventory);
+        }
     }
 
     /////////////////////
