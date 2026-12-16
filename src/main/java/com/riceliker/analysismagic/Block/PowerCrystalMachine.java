@@ -44,7 +44,7 @@ public class PowerCrystalMachine extends HorizontalDirectionalBlock implements E
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(BlockPos position, BlockState state) {
+    public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos position, @NotNull BlockState state) {
         return new PowerCrystalMachineBE(position, state);
     }
 
@@ -57,12 +57,12 @@ public class PowerCrystalMachine extends HorizontalDirectionalBlock implements E
 
         return pBlockEntityType == BlockEntityRegister.block_entity_power_crystal_machine.get()
             ? (lvl, pos, state, be) ->
-            ((PowerCrystalMachineBE) be).tick(lvl)
+            ((PowerCrystalMachineBE) be).tick()
             : null;
     }
 
     @Override
-    public @NotNull InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    public @NotNull InteractionResult use(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
         if (!level.isClientSide()) {
             BlockEntity entity = level.getBlockEntity(pos);
             if (entity instanceof PowerCrystalMachineBE juicer) {
@@ -75,7 +75,7 @@ public class PowerCrystalMachine extends HorizontalDirectionalBlock implements E
     }
 
     @Override
-    public void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pIsMoving) {
+    public void onRemove(BlockState pState, @NotNull Level pLevel, @NotNull BlockPos pPos, BlockState pNewState, boolean pIsMoving) {
         if (pState.getBlock() != pNewState.getBlock()) {
             BlockEntity blockEntity = pLevel.getBlockEntity(pPos);
             if (blockEntity instanceof PowerCrystalMachineBE be) {
