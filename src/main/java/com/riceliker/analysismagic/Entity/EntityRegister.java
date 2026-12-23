@@ -24,8 +24,15 @@ public class EntityRegister {
             .build("flying_broomstick")
     );
 
+    public static final RegistryObject<EntityType<AuthorRiceliker>> author_riceliker = deferred_register.register("author_riceliker",
+        () -> EntityType.Builder.of(AuthorRiceliker::new, MobCategory.MISC)
+            .sized(1F, 1F)
+            .build("author_riceliker")
+    );
+
     public static void onEntityAttributeCreate(EntityAttributeCreationEvent event)
     {
         event.put(EntityRegister.flying_broomstick.get(), FlyingBroomstick.attributes.build());
+        event.put(EntityRegister.author_riceliker.get(), AuthorRiceliker.attributes.build());
     }
 }

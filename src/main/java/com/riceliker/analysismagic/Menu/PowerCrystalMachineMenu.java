@@ -89,9 +89,9 @@ public class PowerCrystalMachineMenu extends AbstractInventoryTemplateMenu {
         ArrayList<Text> texts = new ArrayList<>();
         int power = this.data.get(1);
         int total_power = PowerCrystalMachineBE.max_store_power;
-        texts.add(new Text(Component.translatable("gui.analysismagic.power_text", power, total_power, (int) (power / (float) total_power * 100)), 5, 40, 0));
-        if (this.data.get(4) == 0) {
-            texts.add(new Text(Component.translatable("gui.analysismagic.battery_text", 1, 1, 1), 5, 50, 0));
+        texts.add(new Text(Component.translatable("gui.analysismagic.power_text", power, (int) (power / (float) total_power * 100)), 5, 40, 0));
+        if (this.data.get(3) == 0) {
+            texts.add(new Text(Component.translatable("gui.analysismagic.battery_text_nan", 1, 1, 1), 5, 50, 0));
         } else {
             texts.add(new Text(Component.translatable("gui.analysismagic.battery_text", this.data.get(3), (int)((float)this.data.get(3)/this.data.get(4)*100)), 5, 50, 0));
         }

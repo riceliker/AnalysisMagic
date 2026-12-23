@@ -30,13 +30,15 @@ public class MagicFireBall extends Projectile {
     public MagicFireBall(EntityType<MagicFireBall> type, Level level) {
         super(type, level);
     }
+    public boolean is_destroyed_when_hit_entity = true;
 
-    public MagicFireBall(Level level, LivingEntity owner, FireballScriptItem script) {
+    public MagicFireBall(Level level, LivingEntity owner, FireballScriptItem script, boolean is_destroyed_when_hit_entity) {
         this(EntityRegister.magic_fireball.get(), level);
         this.setOwner(owner);
         Vec3 spawn_position = owner.getEyePosition();
         this.setPos(spawn_position.x, spawn_position.y, spawn_position.z);
         this.script = script;
+        this.is_destroyed_when_hit_entity = is_destroyed_when_hit_entity;
     }
 
     @Override
@@ -60,7 +62,7 @@ public class MagicFireBall extends Projectile {
         this.setDeltaMovement(m);
 
         this.setPos(this.getX() + m.x, this.getY() + m.y, this.getZ() + m.z);
-        AABB bb = this.getBoundingBox().inflate(0.15);
+        AABB bb = this.getBoundingBox().inflate(4);
 
         BlockHitResult blockHit = level().clip(new ClipContext(
             this.position(), this.position().add(m),
@@ -84,7 +86,9 @@ public class MagicFireBall extends Projectile {
         super.onHit(result);
         if (!this.level().isClientSide) {
             script.hitBlock(this);
-            this.discard();
+            if (is_destroyed_when_hit_entity) {
+                this.discard();
+            }
         }
     }
     @Override

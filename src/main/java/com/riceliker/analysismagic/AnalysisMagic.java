@@ -2,6 +2,7 @@ package com.riceliker.analysismagic;
 
 import com.riceliker.analysismagic.Block.BlockRegister;
 import com.riceliker.analysismagic.BlockEntity.BlockEntityRegister;
+import com.riceliker.analysismagic.Entity.AuthorRiceliker;
 import com.riceliker.analysismagic.Entity.EntityRegister;
 import com.riceliker.analysismagic.Entity.FlyingBroomstick;
 import com.riceliker.analysismagic.Entity.MagicFireBall;
@@ -29,6 +30,10 @@ public class AnalysisMagic
                 FlyingBroomstick.FlyingBroomstickModel.LAYER_LOCATION,
                 FlyingBroomstick.FlyingBroomstickModel::createBodyLayer
             );
+            event.registerLayerDefinition(
+                AuthorRiceliker.Model.LAYER_LOCATION,
+                AuthorRiceliker.Model::createBodyLayer
+            );
         }
 
         public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -39,6 +44,10 @@ public class AnalysisMagic
             event.registerEntityRenderer(
                 EntityRegister.flying_broomstick.get(),
                 FlyingBroomstick.FlyingBroomstickRenderer::new
+            );
+            event.registerEntityRenderer(
+                EntityRegister.author_riceliker.get(),
+                AuthorRiceliker.Renderer::new
             );
         }
     }

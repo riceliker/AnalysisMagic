@@ -3,11 +3,10 @@ package com.riceliker.analysismagic.BlockEntity;
 import com.riceliker.analysismagic.Item.PowerChargeableItem;
 import com.riceliker.analysismagic.Menu.PowerCrystalMachineMenu;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.Containers;
-import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -18,14 +17,15 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.items.ItemStackHandler;
+import net.minecraftforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class PowerCrystalMachineBE extends BlockEntity implements MenuProvider {
+public class PowerCrystalMachineBE extends BlockEntity implements MenuProvider, WorldlyContainer {
     public static final int max_store_power = 1600;
 
     /// Inventory:
-    /// 0: fuel 1: battery_input
+    /// 0: fuel 1: battery
     public ItemStackHandler item_stack_handler = new ItemStackHandler(2)  {
         @Override
         public boolean isItemValid(int slot, @NotNull ItemStack stack) {
@@ -153,8 +153,8 @@ public class PowerCrystalMachineBE extends BlockEntity implements MenuProvider {
         this.data.set(0, item_count);
         this.data.set(1, store_power);
         this.data.set(2, burn_ticks);
-        this.data.set(3, max_capacity);
-        this.data.set(4, battery_capacity);
+        this.data.set(3, battery_capacity);
+        this.data.set(4, max_capacity);
         setChanged();
     }
 
@@ -183,4 +183,77 @@ public class PowerCrystalMachineBE extends BlockEntity implements MenuProvider {
         return new PowerCrystalMachineMenu(id, inventory, this, data);
     }
 
+    /////////////////
+    /// Container ///
+    /////////////////
+
+    @Override
+    public int[] getSlotsForFace(Direction direction) {
+        if (direction == Direction.UP) {
+            return new int[]{0};
+        }
+        return new int[0];
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int index, ItemStack stack, @Nullable Direction direction) {
+        if (index == 0) {
+            return ForgeHooks.getBurnTime(stack, RecipeType.SMELTING) > 0;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int p_19239_, ItemStack stack, Direction direction) {
+        return false;
+    }
+
+    @Override
+    public int getContainerSize() {
+        return item_stack_handler.getSlots();
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return item_stack_handler.getStackInSlot(0).isEmpty()
+            && item_stack_handler.getStackInSlot(1).isEmpty();
+    }
+
+    @Override
+    public ItemStack getItem(int index) {
+        return item_stack_handler.getStackInSlot(index);
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int amount) {
+        ItemStack s = item_stack_handler.getStackInSlot(slot);
+        if (s.isEmpty()) return ItemStack.EMPTY;
+        int take = Math.min(amount, s.getCount());
+        ItemStack res = s.copy();
+        res.setCount(take);
+        s.shrink(take);
+        setChanged();
+        return res;
+    }
+
+    @Override
+    public ItemStack removeItemNoUpdate(int slot) {
+        return null;
+    }
+
+    @Override
+    public void setItem(int index, ItemStack stack) {
+        item_stack_handler.setStackInSlot(index,  stack.copy());
+        setChanged();
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return true;
+    }
+
+    @Override
+    public void clearContent() {
+
+    }
 }

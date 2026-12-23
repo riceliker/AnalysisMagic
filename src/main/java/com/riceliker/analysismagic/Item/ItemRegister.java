@@ -53,7 +53,7 @@ public class ItemRegister {
     public static final RegistryObject<Item> item_power_battery4 =  deferred_register.register("power_battery4", () -> new PowerChargeableItem() {
         @Override
         public int getMaxCapacity()  {
-            return 12800;
+            return 6400;
         }
     });
 
@@ -65,11 +65,17 @@ public class ItemRegister {
     });
     public static final RegistryObject<Item> item_flying_broomstick_spawn = deferred_register.register("flying_broomstick_spawn", FlyingBroomstickSpawn::new);
 
+    public static final RegistryObject<Item> item_author_riceliker = deferred_register.register("author_riceliker", () -> new BlockItem(
+        BlockRegister.block_author_riceliker.get(),
+        new Item.Properties()
+    ));
+
     public static final List<RegistryObject<Item>> main_items = List.of(
         item_enrichment_core, item_enrichment_core_ore, item_enrichment_core_block,
         item_power_crystal_machine,
         item_power_battery1, item_power_battery2, item_power_battery3, item_power_battery4,
-        item_magic_ball_wand, item_flying_broomstick_spawn
+        item_magic_ball_wand, item_flying_broomstick_spawn,
+        item_author_riceliker
     );
 
     public static final RegistryObject<Item> item_empty_script = deferred_register.register("empty_script", EmptyScript::new);

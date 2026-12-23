@@ -2,6 +2,7 @@ package com.riceliker.analysismagic.Item;
 
 import com.riceliker.analysismagic.Entity.MagicFireBall;
 import com.riceliker.analysismagic.Item.Fireball.FireballScriptItem;
+import com.riceliker.analysismagic.Item.Fireball.SnipeFireballScript;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -79,7 +80,13 @@ public abstract class MagicBallWand extends Item {
 
         /* shoot and spend power */
         if (tryRemoveBattery(stack, curr_script.powerCost())) {
-            MagicFireBall fireball = new MagicFireBall(level, player, curr_script);
+            MagicFireBall fireball;
+            if (curr_script instanceof SnipeFireballScript) {
+                fireball = new MagicFireBall(level, player, curr_script, false);
+            } else {
+                fireball = new MagicFireBall(level, player, curr_script, true);
+            }
+
             fireball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0, curr_script.getSpeed(), 0.0F);
             if (!level.isClientSide) {
                 level.addFreshEntity(fireball);

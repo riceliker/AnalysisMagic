@@ -48,4 +48,9 @@ public class BlockRegister {
         .strength(2, 6)
         .requiresCorrectToolForDrops()
     ));
+
+    public static final RegistryObject<Block> block_author_riceliker = deferred_register.register("author_riceliker", () -> new Block(
+        BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+            .strength(1, 1)
+    ));
 }

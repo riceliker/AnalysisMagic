@@ -20,7 +20,7 @@ public class FireballRegister {
     public static class SnipeFireballScript2 extends SnipeFireballScript{
         @Override
         public int getDamage() {
-            return 16;
+            return 12;
         }
 
         @Override
@@ -36,7 +36,7 @@ public class FireballRegister {
     public static class SnipeFireballScript3 extends SnipeFireballScript{
         @Override
         public int getDamage() {
-            return 32;
+            return 16;
         }
 
         @Override
